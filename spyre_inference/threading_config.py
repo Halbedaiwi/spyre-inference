@@ -95,13 +95,8 @@ def configure_threading(worker_count: int) -> None:
     )
 
     cpu_count, detection_message = get_cpu_count()
-    # Multi-worker deployments dedicate one process per device; keep 1 thread per worker
-    # to avoid inter-process CPU contention unless explicitly overridden by SPYRE_NUM_CPUS.
-    if worker_count > 1 and envs.SPYRE_NUM_CPUS <= 0:
-        cpus_per_worker = 1
-    else:
-        # math.ceil may sum to slightly more than cpu_count across workers.
-        cpus_per_worker = math.ceil(cpu_count / worker_count) if cpu_count is not None else None
+    # math.ceil may sum to slightly more than cpu_count across workers.
+    cpus_per_worker = math.ceil(cpu_count / worker_count) if cpu_count is not None else None
 
     thread_warning = (
         "Excessive threads may result in CPU contention; each worker process "

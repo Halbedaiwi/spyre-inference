@@ -164,6 +164,8 @@ class SpyreWorkerV2(Worker):
 
     def init_device(self) -> None:
         apply_in_process_threading(self.parallel_config)
+        if self.vllm_config.parallel_config.world_size > 1:
+            torch.set_num_threads(1)
 
         # The env vars spyreccl reads. `setdefault` leaves torchrun-supplied
         # values intact.
